@@ -1,0 +1,19 @@
+{
+  "name": "Uluslararası Film Araştırmaları Sempozyumu",
+  "short_name": "IFSS 2026",
+  "description": "5. Uluslararası Film Araştırmaları Sempozyumu - 4-5 Kasım 2026",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a1628",
+  "theme_color": "#0a1628",
+  "lang": "tr-TR",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

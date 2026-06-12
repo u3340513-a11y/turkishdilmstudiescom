@@ -1,0 +1,17 @@
+/* TEAM */
+Site Owner: Film Araştırmaları Derneği
+Contact: serhaty@sakarya.edu.tr
+Website: https://turkishfilmstudies.com
+Twitter: @tfsorgu
+Location: Sakarya, Türkiye
+
+/* THANKS */
+Sakarya Üniversitesi İletişim Fakültesi
+T.C. Kültür ve Turizm Bakanlığı Sinema Genel Müdürlüğü
+TÜBİTAK
+
+/* SITE */
+Last update: 2026/06/12
+Standards: HTML5, CSS3, ES2020
+Components: Vanilla JavaScript
+Software: Statik HTML/CSS

@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Uluslararası Film Araştırmaları Sempozyumu - Ana JavaScript
+   Vanilla JS, performans odaklı
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const domReady = (fn) => {
+    if (document.readyState !== 'loading') {
+      fn();
+    } else {
+      document.addEventListener('DOMContentLoaded', fn);
+    }
+  };
+
+  domReady(() => {
+    initMobileNav();
+    initSubmenus();
+    initScrollHeader();
+    initFadeIn();
+    initBackToTop();
+    initCountdown();
+    initActiveNav();
+  });
+
+  function initMobileNav() {
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.primary-nav');
+    if (!toggle || !nav) return;
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('is-open');
+      document.body.style.overflow = !expanded ? 'hidden' : '';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('is-open');
+        document.body.style.overflow = '';
+        toggle.focus();
+      }
+    });
+  }
+
+  function initSubmenus() {
+    const submenuTriggers = document.querySelectorAll('.nav-item--has-submenu > .nav-link');
+    submenuTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        if (window.innerWidth < 768) {
+          e.preventDefault();
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          const submenu = trigger.nextElementSibling;
+          if (submenu) submenu.classList.toggle('is-open');
+        }
+      });
+    });
+  }
+
+  function initScrollHeader() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          header.classList.toggle('is-scrolled', window.scrollY > 20);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  function initFadeIn() {
+    const elements = document.querySelectorAll('.fade-in');
+    if (!('IntersectionObserver' in window) || elements.length === 0) {
+      elements.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -50px 0px' }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+  }
+
+  function initBackToTop() {
+    const btn = document.querySelector('.back-to-top');
+    if (!btn) return;
+
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          btn.classList.toggle('is-visible', window.scrollY > 400);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  function initCountdown() {
+    const countdown = document.querySelector('[data-countdown]');
+    if (!countdown) return;
+
+    const targetDate = new Date(countdown.dataset.countdown).getTime();
+
+    const daysEl = countdown.querySelector('[data-days]');
+    const hoursEl = countdown.querySelector('[data-hours]');
+    const minutesEl = countdown.querySelector('[data-minutes]');
+    const secondsEl = countdown.querySelector('[data-seconds]');
+
+    if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+    const pad = (n) => String(n).padStart(2, '0');
+
+    const update = () => {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        daysEl.textContent = '00';
+        hoursEl.textContent = '00';
+        minutesEl.textContent = '00';
+        secondsEl.textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hours);
+      minutesEl.textContent = pad(minutes);
+      secondsEl.textContent = pad(seconds);
+    };
+
+    update();
+    setInterval(update, 1000);
+  }
+
+  function initActiveNav() {
+    const path = window.location.pathname.split('/').pop() || 'index.html';
+    const links = document.querySelectorAll('.nav-link, .submenu-link');
+    links.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (!href) return;
+      if (href === path) {
+        link.classList.add('is-active');
+      }
+    });
+  }
+})();

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Hassas dizinleri engelle
+Disallow: /assets/
+Disallow: /404.html
+
+# Sitemap
+Sitemap: https://turkishfilmstudies.com/sitemap.xml
