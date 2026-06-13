@@ -33,16 +33,29 @@
       const expanded = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!expanded));
       nav.classList.toggle('is-open');
-      document.body.style.overflow = !expanded ? 'hidden' : '';
+      document.body.classList.toggle('has-nav-open', !expanded);
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) {
         toggle.setAttribute('aria-expanded', 'false');
         nav.classList.remove('is-open');
-        document.body.style.overflow = '';
+        document.body.classList.remove('has-nav-open');
         toggle.focus();
       }
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const isSubmenuTrigger = link.closest('.nav-item--has-submenu') &&
+                                 !link.classList.contains('submenu-link');
+        if (isSubmenuTrigger) return;
+        if (nav.classList.contains('is-open')) {
+          toggle.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('is-open');
+          document.body.classList.remove('has-nav-open');
+        }
+      });
     });
   }
 
@@ -50,14 +63,33 @@
     const submenuTriggers = document.querySelectorAll('.nav-item--has-submenu > .nav-link');
     submenuTriggers.forEach((trigger) => {
       trigger.addEventListener('click', (e) => {
-        if (window.innerWidth < 768) {
-          e.preventDefault();
-          const expanded = trigger.getAttribute('aria-expanded') === 'true';
-          trigger.setAttribute('aria-expanded', String(!expanded));
+        e.preventDefault();
+        const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+        closeAllSubmenus();
+        if (!isOpen) {
+          trigger.setAttribute('aria-expanded', 'true');
           const submenu = trigger.nextElementSibling;
-          if (submenu) submenu.classList.toggle('is-open');
+          if (submenu) submenu.classList.add('is-open');
         }
       });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-item--has-submenu')) {
+        closeAllSubmenus();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllSubmenus();
+    });
+  }
+
+  function closeAllSubmenus() {
+    document.querySelectorAll('.nav-item--has-submenu > .nav-link[aria-expanded="true"]').forEach((trigger) => {
+      trigger.setAttribute('aria-expanded', 'false');
+      const submenu = trigger.nextElementSibling;
+      if (submenu) submenu.classList.remove('is-open');
     });
   }
 
