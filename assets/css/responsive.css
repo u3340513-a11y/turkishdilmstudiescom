@@ -248,6 +248,10 @@
     margin-top: 0;
     margin-bottom: 2.5rem;
   }
+
+  .speakers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 767px) {
@@ -323,6 +327,10 @@
 
 @media (max-width: 380px) {
   .quick-info {
+    grid-template-columns: 1fr;
+  }
+
+  .speakers-grid {
     grid-template-columns: 1fr;
   }
 }
