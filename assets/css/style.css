@@ -863,6 +863,16 @@ body.has-nav-open .hero {
   gap: 1.25rem;
 }
 
+.person-grid--single {
+  display: flex;
+  justify-content: center;
+}
+
+.person-grid--single .person-card {
+  width: 100%;
+  max-width: 480px;
+}
+
 .person-card {
   background: var(--color-bg-2);
   border: 1px solid var(--color-border);
@@ -870,6 +880,12 @@ body.has-nav-open .hero {
   padding: 1.5rem;
   position: relative;
   transition: all var(--transition-base);
+}
+
+.person-card--featured {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-glow);
+  background: var(--gradient-card-hover);
 }
 
 .person-card:hover {
