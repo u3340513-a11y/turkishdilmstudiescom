@@ -33,6 +33,3 @@ node_modules/
 
 # Large source images (keep optimized versions in assets/img)
 images/
-
-# Large documents (uploaded manually via cPanel FTP to keep repo/deploy size small)
-assets/doc/
