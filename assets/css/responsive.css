@@ -150,10 +150,6 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .price-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .section {
     padding: 5.5rem 0;
   }
@@ -201,10 +197,6 @@
   .person-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
-  }
-
-  .price-grid {
-    grid-template-columns: repeat(3, 1fr);
   }
 
   .section {

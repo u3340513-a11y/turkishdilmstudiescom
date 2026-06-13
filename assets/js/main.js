@@ -21,6 +21,7 @@
     initFadeIn();
     initBackToTop();
     initCountdown();
+    initCopyButtons();
     initActiveNav();
   });
 
@@ -196,6 +197,55 @@
 
     update();
     setInterval(update, 1000);
+  }
+
+  function initCopyButtons() {
+    const buttons = document.querySelectorAll('.copy-btn[data-copy]');
+    if (!buttons.length) return;
+
+    const showCopied = (btn) => {
+      const textEl = btn.querySelector('.copy-btn-text');
+      const original = textEl ? textEl.textContent : '';
+      btn.classList.add('is-copied');
+      if (textEl) textEl.textContent = 'Kopyalandı';
+      btn.setAttribute('aria-live', 'polite');
+      window.setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (textEl) textEl.textContent = original;
+      }, 1800);
+    };
+
+    const fallbackCopy = (text) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'absolute';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        const text = btn.getAttribute('data-copy') || '';
+        if (!text) return;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            showCopied(btn);
+          } else if (fallbackCopy(text)) {
+            showCopied(btn);
+          }
+        } catch (err) {
+          if (fallbackCopy(text)) showCopied(btn);
+        }
+      });
+    });
   }
 
   function initActiveNav() {
