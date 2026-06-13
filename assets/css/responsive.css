@@ -161,10 +161,6 @@
   .footer-grid {
     grid-template-columns: 2fr 1fr 1fr;
   }
-
-  .program-slot {
-    grid-template-columns: 130px 1fr;
-  }
 }
 
 /* ----- Küçük masaüstü (1024px+) ----- */
@@ -289,6 +285,38 @@
   .info-card-icon {
     width: 36px;
     height: 36px;
+  }
+
+  .lightbox {
+    padding: 0.75rem;
+  }
+
+  .lightbox-close,
+  .lightbox-prev,
+  .lightbox-next {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox-close svg,
+  .lightbox-prev svg,
+  .lightbox-next svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .lightbox-close {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+
+  .lightbox-prev {
+    left: 0.5rem;
+  }
+
+  .lightbox-next {
+    right: 0.5rem;
+  }
     margin-bottom: 0.65rem;
   }
 }

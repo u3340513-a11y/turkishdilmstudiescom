@@ -22,6 +22,7 @@
     initBackToTop();
     initCountdown();
     initCopyButtons();
+    initLightbox();
     initActiveNav();
   });
 
@@ -245,6 +246,81 @@
           if (fallbackCopy(text)) showCopied(btn);
         }
       });
+    });
+  }
+
+  function initLightbox() {
+    const triggers = document.querySelectorAll('a[data-lightbox]');
+    const lightbox = document.getElementById('lightbox');
+    if (!triggers.length || !lightbox) return;
+
+    const imgEl = lightbox.querySelector('.lightbox-image');
+    const captionEl = lightbox.querySelector('.lightbox-caption');
+    const closeBtn = lightbox.querySelector('.lightbox-close');
+    const prevBtn = lightbox.querySelector('.lightbox-prev');
+    const nextBtn = lightbox.querySelector('.lightbox-next');
+
+    const items = Array.from(triggers).map((a) => ({
+      src: a.getAttribute('href'),
+      title: a.getAttribute('data-title') || ''
+    }));
+
+    let current = 0;
+    let lastFocus = null;
+
+    const render = () => {
+      const item = items[current];
+      if (!item) return;
+      imgEl.src = item.src;
+      imgEl.alt = item.title;
+      captionEl.textContent = (current + 1) + ' / ' + items.length + ' — ' + item.title;
+    };
+
+    const open = (index) => {
+      current = index;
+      lastFocus = document.activeElement;
+      render();
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lightbox-open');
+      closeBtn.focus();
+    };
+
+    const close = () => {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lightbox-open');
+      imgEl.src = '';
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        lastFocus.focus();
+      }
+    };
+
+    const go = (delta) => {
+      current = (current + delta + items.length) % items.length;
+      render();
+    };
+
+    triggers.forEach((a, idx) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        open(idx);
+      });
+    });
+
+    closeBtn.addEventListener('click', close);
+    prevBtn.addEventListener('click', () => go(-1));
+    nextBtn.addEventListener('click', () => go(1));
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') go(-1);
+      else if (e.key === 'ArrowRight') go(1);
     });
   }
 
