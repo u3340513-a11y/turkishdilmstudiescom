@@ -8,6 +8,7 @@
   --color-bg: #0a1628;
   --color-bg-2: #0f1f3d;
   --color-bg-3: #14274a;
+  --color-bg-4: #1a2f5a;
   --color-primary: #1e3a8a;
   --color-primary-light: #2a4ba8;
   --color-accent: #c9a961;
@@ -665,18 +666,21 @@ body.has-nav-open .hero {
 /* ----- Bölümler ----- */
 .section {
   padding: 5rem 0;
+  background: var(--color-bg-2);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .section--alt {
-  background: linear-gradient(180deg, transparent 0%, rgba(15, 31, 61, 0.5) 50%, transparent 100%);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   position: relative;
 }
 
 .section--alt::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at center, rgba(13, 148, 136, 0.04) 0%, transparent 70%);
+  content: none;
+}  background: radial-gradient(ellipse at center, rgba(13, 148, 136, 0.04) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -1687,7 +1691,7 @@ body.lightbox-open {
 
 /* ----- Ana Sayfa Ek Bölümler ----- */
 .stats-section {
-  background: var(--gradient-card);
+  background: var(--color-bg-3);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
   padding: 4rem 0;
@@ -1696,13 +1700,7 @@ body.lightbox-open {
 }
 
 .stats-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 20% 50%, rgba(13, 148, 136, 0.1) 0%, transparent 40%),
-    radial-gradient(circle at 80% 50%, rgba(201, 169, 97, 0.08) 0%, transparent 40%);
-  pointer-events: none;
+  content: none;
 }
 
 .stats-grid {
@@ -1764,7 +1762,7 @@ body.lightbox-open {
 
 /* ----- Davetli Konuşmacılar ----- */
 .speakers-section {
-  background: linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-2) 100%);
+  background: var(--color-bg-3);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
@@ -1932,7 +1930,8 @@ body.lightbox-open {
 .partners-section {
   padding: 3rem 0;
   border-top: 1px solid var(--color-border);
-  background: rgba(15, 31, 61, 0.4);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
 }
 
 .partners-grid {
