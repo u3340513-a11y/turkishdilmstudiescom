@@ -23,6 +23,7 @@
     initCountdown();
     initCopyButtons();
     initLightbox();
+    initHashScroll();
     initActiveNav();
   });
 
@@ -323,6 +324,31 @@
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowLeft') go(-1);
       else if (e.key === 'ArrowRight') go(1);
+    });
+  }
+
+  function initHashScroll() {
+    const banner = document.querySelector('.page-banner');
+    if (!banner) return;
+    if (!banner.id) banner.id = 'page-top';
+    const topId = banner.id;
+
+    if (window.location.hash && window.location.hash !== '#' + topId) {
+      requestAnimationFrame(() => {
+        banner.scrollIntoView({ behavior: 'auto', block: 'start' });
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      });
+    }
+
+    document.querySelectorAll('a[href*="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href') || '';
+        if (href.startsWith('#') && href.length > 1) {
+          e.preventDefault();
+          banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      });
     });
   }
 

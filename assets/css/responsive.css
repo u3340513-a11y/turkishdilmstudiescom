@@ -335,6 +335,32 @@
   }
 }
 
+/* ----- Sayfa içi taşma koruması (uzun içerikli sayfalar) ----- */
+.prose {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.prose ol,
+.prose ul {
+  padding-left: 1.5rem;
+}
+
+.prose li {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.prose .btn--ghost {
+  display: inline-block;
+  max-width: 100%;
+  word-break: break-word;
+  white-space: normal;
+  line-height: 1.4;
+  padding: 0.65rem 1rem;
+}
+
 /* ----- Baskı (Print) ----- */
 @media print {
   .site-header,
