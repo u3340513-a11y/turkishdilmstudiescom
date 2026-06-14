@@ -25,6 +25,7 @@
     initLightbox();
     initHashScroll();
     initActiveNav();
+    initNewsSlider();
   });
 
   function initMobileNav() {
@@ -362,5 +363,56 @@
         link.classList.add('is-active');
       }
     });
+  }
+
+  function initNewsSlider() {
+    const slider = document.getElementById('news-slider');
+    if (!slider) return;
+    const prevBtn = document.querySelector('[data-news-prev]');
+    const nextBtn = document.querySelector('[data-news-next]');
+
+    const items = [
+      { type: 'Duyuru', date: '1 Haziran 2026', title: 'Bildiri Çağrısı Yayımlandı', desc: '5. Uluslararası Film Araştırmaları Sempozyumu bildiri çağrısı yayımlandı. Başvurular 15 Eylül 2026\'ya kadar kabul edilecektir.', link: 'basvuru-sartlari.html' },
+      { type: 'Haber',  date: '15 Mayıs 2026', title: 'Bilim Kurulu Belirlendi', desc: 'Türkiye ve dünyadan 40+ akademisyenden oluşan Bilim Kurulu tamamlandı. Detaylı listeye Bilim Kurulu sayfasından ulaşabilirsiniz.', link: 'bilim-kurulu.html' },
+      { type: 'Duyuru', date: '10 Mayıs 2026', title: 'Önemli Tarihler Açıklandı', desc: 'Sempozyum tarihleri, son bildiri, kabul bildirimi ve kayıt için kritik tarihler yayımlandı.', link: 'onemli-tarihler.html' },
+      { type: 'Haber',  date: '28 Nisan 2026', title: 'Keynote Konuşmacıları', desc: 'Dünya sinema araştırmaları alanında öncü isimler 5. edisyonumuzda ağırlanacak. İlk konuşmacılar açıklandı.', link: 'index.html#speakers-title' },
+      { type: 'Duyuru', date: '20 Nisan 2026', title: 'Kayıt Ücretleri Belirlendi', desc: 'Akademisyenler, lisansüstü öğrenciler ve dinleyiciler için kayıt ücretleri açıklandı. Erken kayıt avantajları mevcut.', link: 'kayit.html' },
+      { type: 'Haber',  date: '15 Nisan 2026', title: '2025 Bildiri Kitabı Yayında', desc: '4. Uluslararası Film Araştırmaları Sempozyumu tam metin bildirileri dijital ISBN ile yayımlandı.', link: 'arsiv.html#kitap-2025' }
+    ];
+
+    const escapeHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    slider.innerHTML = items.map((it) => {
+      const badgeClass = it.type === 'Duyuru' ? 'news-card-badge--duyuru' : 'news-card-badge--haber';
+      return `
+      <article class="news-card">
+        <div class="news-card-meta">
+          <span class="news-card-badge ${badgeClass}">${escapeHTML(it.type)}</span>
+          <span class="news-card-date">${escapeHTML(it.date)}</span>
+        </div>
+        <h3 class="news-card-title">${escapeHTML(it.title)}</h3>
+        <p class="news-card-desc">${escapeHTML(it.desc)}</p>
+        <a href="${escapeHTML(it.link)}" class="news-card-link">Devamını Oku →</a>
+      </article>`;
+    }).join('');
+
+    const cardWidth = () => {
+      const first = slider.querySelector('.news-card');
+      if (!first) return 320;
+      return first.getBoundingClientRect().width + 24;
+    };
+
+    const updateButtons = () => {
+      if (!prevBtn || !nextBtn) return;
+      const max = slider.scrollWidth - slider.clientWidth - 2;
+      prevBtn.disabled = slider.scrollLeft <= 2;
+      nextBtn.disabled = slider.scrollLeft >= max;
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => slider.scrollBy({ left: -cardWidth(), behavior: 'smooth' }));
+    if (nextBtn) nextBtn.addEventListener('click', () => slider.scrollBy({ left: cardWidth(), behavior: 'smooth' }));
+    slider.addEventListener('scroll', updateButtons, { passive: true });
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
   }
 })();

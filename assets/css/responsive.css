@@ -252,6 +252,11 @@
   .speakers-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .news-card {
+    flex: 0 0 calc((100% - 1.5rem) / 1.5);
+    min-width: 260px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -359,6 +364,12 @@
   white-space: normal;
   line-height: 1.4;
   padding: 0.65rem 1rem;
+}
+
+  .news-card {
+    flex: 0 0 85%;
+    min-width: 240px;
+  }
 }
 
 /* ----- Baskı (Print) ----- */
