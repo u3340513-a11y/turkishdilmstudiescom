@@ -77,7 +77,9 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.nav-item--has-submenu')) {
+      const insideSubmenuItem = e.target.closest('.nav-item--has-submenu');
+      const clickedSubmenuLink = e.target.closest('.submenu-link');
+      if (!insideSubmenuItem || clickedSubmenuLink) {
         closeAllSubmenus();
       }
     });
