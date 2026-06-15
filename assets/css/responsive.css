@@ -370,6 +370,9 @@
     flex: 0 0 85%;
     min-width: 240px;
   }
+
+  .partner-logo img { max-height: 50px; }
+  .partner-logo--text { font-size: 0.95rem; min-height: 76px; }
 }
 
 /* ----- Baskı (Print) ----- */

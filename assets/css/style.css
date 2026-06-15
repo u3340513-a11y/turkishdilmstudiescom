@@ -685,7 +685,7 @@ body.has-nav-open .hero {
 
 .section--alt::before {
   content: none;
-}  background: radial-gradient(ellipse at center, rgba(13, 148, 136, 0.04) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(13, 148, 136, 0.04) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -2117,6 +2117,32 @@ body.lightbox-open {
   font-size: 0.95rem;
   font-weight: 500;
   transition: all var(--transition-fast);
+}
+
+.partner-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 70px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  transition: filter var(--transition-fast);
+}
+
+.partner-logo:hover img {
+  filter: brightness(0) invert(0.85) sepia(1) saturate(5) hue-rotate(0deg);
+}
+
+.partner-logo--text {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
 }
 
 .partner-logo:hover {
