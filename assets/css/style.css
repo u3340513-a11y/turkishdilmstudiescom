@@ -551,18 +551,18 @@ body.has-nav-open .hero {
 }
 
 .btn--primary {
-  background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-accent) 100%);
+  background: linear-gradient(135deg, var(--color-gray-muted) 0%, var(--color-maroon) 100%);
   color: #fff;
   border-color: transparent;
-  box-shadow: 0 4px 16px rgba(13, 148, 136, 0.3);
+  box-shadow: 0 4px 16px rgba(107, 20, 35, 0.35);
 }
 
 .btn--primary:hover,
 .btn--primary:focus-visible {
-  background: linear-gradient(135deg, var(--color-teal-light) 0%, var(--color-accent-light) 100%);
+  background: linear-gradient(135deg, var(--color-text) 0%, var(--color-maroon-light) 50%, var(--color-maroon) 100%);
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(13, 148, 136, 0.4), 0 0 24px rgba(201, 169, 97, 0.3);
+  box-shadow: 0 8px 24px rgba(107, 20, 35, 0.5), 0 0 24px rgba(107, 20, 35, 0.35);
 }
 
 .btn--emerald {
