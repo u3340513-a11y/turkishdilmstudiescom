@@ -454,6 +454,22 @@
     document.documentElement.lang = lang;
   };
 
+  setActive(stored);
+
+  const purgeGoogleArtifacts = () => {
+    const sels = [
+      'body > .skiptranslate',
+      'body > font',
+      '.goog-te-banner-frame',
+      '.goog-te-balloon-frame',
+      '#goog-gt-tt',
+      'font[style*="vertical-align"]',
+    ];
+    sels.forEach((s) => document.querySelectorAll(s).forEach((el) => el.remove()));
+  };
+  new MutationObserver(purgeGoogleArtifacts)
+    .observe(document.documentElement, { childList: true, subtree: true });
+
   const clearGTCookies = () => {
     const names = [
       `${GT_COOKIE}=`,

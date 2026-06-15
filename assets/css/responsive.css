@@ -379,7 +379,6 @@
   }
 
   .person-card {
-    grid-template-columns: 64px minmax(0, 1fr);
     gap: 1rem;
     padding: 1.15rem 1rem;
   }
