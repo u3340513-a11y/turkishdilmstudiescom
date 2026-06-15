@@ -459,16 +459,15 @@
   const purgeGoogleArtifacts = () => {
     const sels = [
       'body > .skiptranslate',
-      'body > font',
+      'body > font[style*="vertical-align"]',
+      'body > iframe.skiptranslate',
       '.goog-te-banner-frame',
       '.goog-te-balloon-frame',
-      '#goog-gt-tt',
-      'font[style*="vertical-align"]',
     ];
     sels.forEach((s) => document.querySelectorAll(s).forEach((el) => el.remove()));
   };
   new MutationObserver(purgeGoogleArtifacts)
-    .observe(document.documentElement, { childList: true, subtree: true });
+    .observe(document.body, { childList: true });
 
   const clearGTCookies = () => {
     const names = [
@@ -500,18 +499,28 @@
     setActive(lang);
     if (lang === 'tr') {
       clearGTCookies();
-      location.reload();
+      const doReload = () => location.reload();
+      if (window.google && google.translate && google.translate.TranslateElement) {
+        const sel = document.querySelector('.goog-te-combo');
+        if (sel) {
+          sel.value = 'tr';
+          sel.dispatchEvent(new Event('change'));
+          setTimeout(doReload, 600);
+          return;
+        }
+      }
+      doReload();
     } else {
       setGTCookie(lang);
       if (window.google && google.translate && google.translate.TranslateElement) {
         const sel = document.querySelector('.goog-te-combo');
         if (sel) {
-          sel.value = lang === 'en' ? 'en' : 'tr';
+          sel.value = 'en';
           sel.dispatchEvent(new Event('change'));
           return;
         }
       }
-      loadGoogleTranslate(lang);
+      loadGoogleTranslate('en');
     }
   };
 
