@@ -2366,8 +2366,27 @@ body { top: 0 !important; }
 .skiptranslate iframe.skiptranslate,
 .goog-te-banner-frame.skiptranslate,
 #goog-gt-tt,
-.goog-te-balloon-frame {
+.goog-te-balloon-frame,
+.goog-te-gadget,
+.goog-te-gadget > span,
+.goog-te-gadget > span > a,
+.goog-te-menu-value,
+.goog-te-menu-value > span,
+.goog-te-menu-value > span > span,
+.goog-tooltip,
+.goog-tooltip:hover,
+#google_translate_element,
+#google_translate_element * {
   display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  text-shadow: none !important;
 }
 body > .skiptranslate {
   display: none !important;
