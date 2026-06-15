@@ -377,6 +377,21 @@
   .news-card-image-wrap {
     margin: -1rem -1rem 0.75rem;
   }
+
+  .person-card {
+    grid-template-columns: 64px 1fr;
+    gap: 1rem;
+    padding: 1.15rem 1rem;
+  }
+
+  .person-avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .person-avatar::after {
+    font-size: 1.35rem;
+  }
 }
 
 /* ----- Baskı (Print) ----- */
