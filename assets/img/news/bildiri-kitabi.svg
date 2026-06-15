@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+<defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0a1628"/><stop offset="50%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#14274a"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#bg)"/>
+<g fill="none" stroke="#c9a961" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(360, 130)">
+<svg viewBox="0 0 24 24" width="80" height="80" x="0" y="0"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>
+</g>
+<text x="400" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="42" font-weight="700" fill="#e6edf7" letter-spacing="3">BILDIRI KITABI</text>
+<line x1="280" y1="350" x2="520" y2="350" stroke="#c9a961" stroke-width="2"/>
+<text x="400" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" fill="#94a3b8" letter-spacing="2">ULUSLARARASI FILM ARASTIRMALARI SEMPOZYUMU</text>
+</svg>

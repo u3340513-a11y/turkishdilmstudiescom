@@ -263,11 +263,17 @@
     const closeBtn = lightbox.querySelector('.lightbox-close');
     const prevBtn = lightbox.querySelector('.lightbox-prev');
     const nextBtn = lightbox.querySelector('.lightbox-next');
+    const downloadBtn = lightbox.querySelector('.lightbox-download');
 
-    const items = Array.from(triggers).map((a) => ({
-      src: a.getAttribute('href'),
-      title: a.getAttribute('data-title') || ''
-    }));
+    const items = Array.from(triggers).map((a) => {
+      const src = a.getAttribute('href');
+      const fileName = src.split('/').pop() || 'image';
+      return {
+        src: src,
+        title: a.getAttribute('data-title') || '',
+        download: fileName
+      };
+    });
 
     let current = 0;
     let lastFocus = null;
@@ -278,6 +284,10 @@
       imgEl.src = item.src;
       imgEl.alt = item.title;
       captionEl.textContent = (current + 1) + ' / ' + items.length + ' — ' + item.title;
+      if (downloadBtn) {
+        downloadBtn.href = item.src;
+        downloadBtn.setAttribute('download', item.download);
+      }
     };
 
     const open = (index) => {
@@ -372,12 +382,12 @@
     const nextBtn = document.querySelector('[data-news-next]');
 
     const items = [
-      { type: 'Duyuru', date: '1 Haziran 2026', title: 'Bildiri Çağrısı Yayımlandı', desc: '5. Uluslararası Film Araştırmaları Sempozyumu bildiri çağrısı yayımlandı. Başvurular 15 Eylül 2026\'ya kadar kabul edilecektir.', link: 'basvuru-sartlari.html' },
-      { type: 'Haber',  date: '15 Mayıs 2026', title: 'Bilim Kurulu Belirlendi', desc: 'Türkiye ve dünyadan 40+ akademisyenden oluşan Bilim Kurulu tamamlandı. Detaylı listeye Bilim Kurulu sayfasından ulaşabilirsiniz.', link: 'bilim-kurulu.html' },
-      { type: 'Duyuru', date: '10 Mayıs 2026', title: 'Önemli Tarihler Açıklandı', desc: 'Sempozyum tarihleri, son bildiri, kabul bildirimi ve kayıt için kritik tarihler yayımlandı.', link: 'onemli-tarihler.html' },
-      { type: 'Haber',  date: '28 Nisan 2026', title: 'Keynote Konuşmacıları', desc: 'Dünya sinema araştırmaları alanında öncü isimler 5. edisyonumuzda ağırlanacak. İlk konuşmacılar açıklandı.', link: 'index.html#speakers-title' },
-      { type: 'Duyuru', date: '20 Nisan 2026', title: 'Kayıt Ücretleri Belirlendi', desc: 'Akademisyenler, lisansüstü öğrenciler ve dinleyiciler için kayıt ücretleri açıklandı. Erken kayıt avantajları mevcut.', link: 'kayit.html' },
-      { type: 'Haber',  date: '15 Nisan 2026', title: '2025 Bildiri Kitabı Yayında', desc: '4. Uluslararası Film Araştırmaları Sempozyumu tam metin bildirileri dijital ISBN ile yayımlandı.', link: 'arsiv.html#kitap-2025' }
+      { type: 'Duyuru', date: '1 Haziran 2026', title: 'Bildiri Çağrısı Yayımlandı', desc: '5. Uluslararası Film Araştırmaları Sempozyumu bildiri çağrısı yayımlandı. Başvurular 15 Eylül 2026\'ya kadar kabul edilecektir.', link: 'basvuru-sartlari.html', image: 'assets/img/news/bildiri-cagri.svg' },
+      { type: 'Haber',  date: '15 Mayıs 2026', title: 'Bilim Kurulu Belirlendi', desc: 'Türkiye ve dünyadan 40+ akademisyenden oluşan Bilim Kurulu tamamlandı. Detaylı listeye Bilim Kurulu sayfasından ulaşabilirsiniz.', link: 'bilim-kurulu.html', image: 'assets/img/news/bilim-kurulu.svg' },
+      { type: 'Duyuru', date: '10 Mayıs 2026', title: 'Önemli Tarihler Açıklandı', desc: 'Sempozyum tarihleri, son bildiri, kabul bildirimi ve kayıt için kritik tarihler yayımlandı.', link: 'onemli-tarihler.html', image: 'assets/img/news/tarihler.svg' },
+      { type: 'Haber',  date: '28 Nisan 2026', title: 'Keynote Konuşmacıları', desc: 'Dünya sinema araştırmaları alanında öncü isimler 5. edisyonumuzda ağırlanacak. İlk konuşmacılar açıklandı.', link: 'index.html#speakers-title', image: 'assets/img/news/konusmacilar.svg' },
+      { type: 'Duyuru', date: '20 Nisan 2026', title: 'Kayıt Ücretleri Belirlendi', desc: 'Akademisyenler, lisansüstü öğrenciler ve dinleyiciler için kayıt ücretleri açıklandı. Erken kayıt avantajları mevcut.', link: 'kayit.html', image: 'assets/img/news/kayit-ucret.svg' },
+      { type: 'Haber',  date: '15 Nisan 2026', title: '2025 Bildiri Kitabı Yayında', desc: '4. Uluslararası Film Araştırmaları Sempozyumu tam metin bildirileri dijital ISBN ile yayımlandı.', link: 'arsiv.html#kitap-2025', image: 'assets/img/news/bildiri-kitabi.svg' }
     ];
 
     const escapeHTML = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -386,6 +396,12 @@
       const badgeClass = it.type === 'Duyuru' ? 'news-card-badge--duyuru' : 'news-card-badge--haber';
       return `
       <article class="news-card">
+        <a href="${escapeHTML(it.image)}" class="news-card-image-wrap" data-lightbox="news" data-title="${escapeHTML(it.title)}" aria-label="${escapeHTML(it.title)} görselini büyüt ve indir">
+          <img src="${escapeHTML(it.image)}" alt="${escapeHTML(it.title)}" class="news-card-image" loading="lazy" width="400" height="200">
+          <span class="news-card-image-zoom" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+          </span>
+        </a>
         <div class="news-card-meta">
           <span class="news-card-badge ${badgeClass}">${escapeHTML(it.type)}</span>
           <span class="news-card-date">${escapeHTML(it.date)}</span>

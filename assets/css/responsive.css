@@ -373,6 +373,10 @@
 
   .partner-logo img { max-height: 50px; }
   .partner-logo--text { font-size: 0.95rem; min-height: 76px; }
+
+  .news-card-image-wrap {
+    margin: -1rem -1rem 0.75rem;
+  }
 }
 
 /* ----- Baskı (Print) ----- */
