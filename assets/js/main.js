@@ -469,79 +469,54 @@
   new MutationObserver(purgeGoogleArtifacts)
     .observe(document.body, { childList: true });
 
-  const clearGTCookies = () => {
-    const names = [
-      `${GT_COOKIE}=`,
-      `${GT_COOKIE}_=`,
-      `${GT_COOKIE}_/tr/=`,
-      `${GT_COOKIE}_/tr/en=`,
-      `${GT_COOKIE}_/en/tr=`,
-    ];
+  const writeCookie = (name, value, expired) => {
+    const expires = expired
+      ? 'expires=Thu, 01 Jan 1970 00:00:00 GMT;'
+      : 'expires=Fri, 31 Dec 9999 23:59:59 GMT;';
     const host = location.hostname;
-    const domains = [host, '.' + host, ''];
+    const domains = ['', host, '.' + host];
+    domains.forEach((d) => {
+      const dom = d ? ` domain=${d};` : '';
+      document.cookie = `${name}=${value}; ${expires} path=/;${dom}`;
+    });
+  };
+
+  const clearGTCookies = () => {
+    const names = [GT_COOKIE, `${GT_COOKIE}_`];
     names.forEach((n) => {
-      domains.forEach((d) => {
-        const v = encodeURIComponent('/tr/tr') + '; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
-        document.cookie = n.split('=')[0] + '=' + v;
-      });
+      writeCookie(n, '', true);
+      writeCookie(n, encodeURIComponent('/tr/tr'), true);
     });
   };
 
   const setGTCookie = (lang) => {
     const v = `/tr/${lang}`;
-    const expires = 'Fri, 31 Dec 9999 23:59:59 GMT';
-    document.cookie = `${GT_COOKIE}=${v}; expires=${expires}; path=/`;
-    document.cookie = `${GT_COOKIE}_=${v}; expires=${expires}; path=/`;
+    writeCookie(GT_COOKIE, v, false);
+    writeCookie(`${GT_COOKIE}_`, v, false);
   };
 
-  const applyLang = (lang) => {
-    localStorage.setItem(STORAGE_KEY, lang);
-    setActive(lang);
-    if (lang === 'tr') {
-      clearGTCookies();
-      const doReload = () => location.reload();
-      if (window.google && google.translate && google.translate.TranslateElement) {
-        const sel = document.querySelector('.goog-te-combo');
-        if (sel) {
-          sel.value = 'tr';
-          sel.dispatchEvent(new Event('change'));
-          setTimeout(doReload, 600);
-          return;
-        }
-      }
-      doReload();
-    } else {
-      setGTCookie(lang);
-      if (window.google && google.translate && google.translate.TranslateElement) {
-        const sel = document.querySelector('.goog-te-combo');
-        if (sel) {
-          sel.value = 'en';
-          sel.dispatchEvent(new Event('change'));
-          return;
-        }
-      }
-      loadGoogleTranslate('en');
+  const ensureGoogleTranslate = (cb) => {
+    if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+      cb();
+      return;
     }
-  };
-
-  const loadGoogleTranslate = (lang) => {
-    if (window.__gtLoading) return;
+    if (window.__gtLoading) {
+      const wait = setInterval(() => {
+        if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+          clearInterval(wait);
+          cb();
+        }
+      }, 120);
+      return;
+    }
     window.__gtLoading = true;
     window.googleTranslateElementInit = function () {
+      window.__gtLoading = false;
       new google.translate.TranslateElement(
         { pageLanguage: 'tr', includedLanguages: 'tr,en', autoDisplay: false, layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
         'google_translate_element'
       );
-      const apply = () => {
-        const sel = document.querySelector('.goog-te-combo');
-        if (sel) {
-          sel.value = lang;
-          sel.dispatchEvent(new Event('change'));
-        } else {
-          setTimeout(apply, 150);
-        }
-      };
-      apply();
+      cb();
     };
     const s = document.createElement('script');
     s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
@@ -551,10 +526,29 @@
     document.head.appendChild(s);
   };
 
+  const applyLang = (lang) => {
+    localStorage.setItem(STORAGE_KEY, lang);
+    setActive(lang);
+    if (lang === 'tr') {
+      clearGTCookies();
+      location.reload();
+      return;
+    }
+    setGTCookie(lang);
+    ensureGoogleTranslate(() => {
+      const sel = document.querySelector('.goog-te-combo');
+      if (sel) {
+        sel.value = 'en';
+        sel.dispatchEvent(new Event('change'));
+      }
+    });
+  };
+
   buttons.forEach((b) => {
     b.addEventListener('click', (e) => {
       e.preventDefault();
       const lang = b.dataset.lang;
+      if (!lang) return;
       if (lang === localStorage.getItem(STORAGE_KEY)) return;
       applyLang(lang);
     });
@@ -562,6 +556,12 @@
 
   if (stored === 'en') {
     setGTCookie('en');
-    loadGoogleTranslate('en');
+    ensureGoogleTranslate(() => {
+      const sel = document.querySelector('.goog-te-combo');
+      if (sel) {
+        sel.value = 'en';
+        sel.dispatchEvent(new Event('change'));
+      }
+    });
   }
 })();
