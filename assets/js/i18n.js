@@ -14,19 +14,11 @@
 
   function applyLang(lang) {
     document.documentElement.lang = lang;
-    document.querySelectorAll('[data-lang]').forEach(function (el) {
-      el.style.display = el.getAttribute('data-lang') === lang ? '' : 'none';
-    });
     document.querySelectorAll('.lang-btn').forEach(function (btn) {
       var active = btn.getAttribute('data-lang') === lang;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', String(active));
     });
-    var altMeta = document.querySelector('link[rel="alternate"][hreflang="' + lang + '"]');
-    if (altMeta) {
-      var canonical = document.querySelector('link[rel="canonical"]');
-      if (canonical) canonical.setAttribute('href', altMeta.getAttribute('href'));
-    }
   }
 
   function init() {
