@@ -271,13 +271,13 @@ body.has-nav-open .hero {
   box-shadow: 0 2px 6px rgba(107, 20, 35, 0.4);
 }
 
-[data-lang] {
+[data-lang]:not(.lang-btn) {
   display: none;
 }
 
-:root[lang="tr"] [data-lang="tr"],
-:root[lang="en"] [data-lang="en"] {
-  display: initial;
+:root[lang="tr"] [data-lang="tr"]:not(.lang-btn),
+:root[lang="en"] [data-lang="en"]:not(.lang-btn) {
+  display: revert;
 }
 
 .gt-hidden {
