@@ -275,9 +275,25 @@ body.has-nav-open .hero {
   display: none;
 }
 
-:root[lang="tr"] [data-lang="tr"]:not(.lang-btn),
-:root[lang="en"] [data-lang="en"]:not(.lang-btn) {
-  display: revert;
+:root[lang="tr"] span[data-lang="tr"],
+:root[lang="en"] span[data-lang="en"] {
+  display: inline;
+}
+
+:root[lang="tr"] p[data-lang="tr"],
+:root[lang="en"] p[data-lang="en"],
+:root[lang="tr"] div[data-lang="tr"],
+:root[lang="en"] div[data-lang="en"],
+:root[lang="tr"] h2[data-lang="tr"],
+:root[lang="en"] h2[data-lang="en"],
+:root[lang="tr"] h3[data-lang="tr"],
+:root[lang="en"] h3[data-lang="en"] {
+  display: block;
+}
+
+:root[lang="tr"] li[data-lang="tr"],
+:root[lang="en"] li[data-lang="en"] {
+  display: list-item;
 }
 
 .gt-hidden {
