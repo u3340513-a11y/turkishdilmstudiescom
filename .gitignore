@@ -44,3 +44,6 @@ yonetim/debug.php
 yonetim/api-test.php
 yonetim/tfs-kurulum.php
 tfs-test.php
+
+# Güvenlik — sunucuda manuel tutulur, repo'ya girmez
+yonetim/config.local.php
