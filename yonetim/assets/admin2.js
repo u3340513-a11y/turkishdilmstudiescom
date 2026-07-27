@@ -398,7 +398,7 @@ if (TAB === 'dates') {
     });
   }
   document.getElementById('addDateBtn')?.addEventListener('click',()=>openDateModal(0));
-  document.getElementById('datesTable')?.addEventListener('click',async e=>{
+  document.getElementById('datesList')?.addEventListener('click',async e=>{
     const ed=e.target.closest('[data-type="date"]'),dl=e.target.closest('[data-type="date-delete"]');
     if(ed) openDateModal(+ed.dataset.id);
     if(dl&&cfm('Tarihi silmek istiyor musunuz?')){const res=await api('delete_date',{id:dl.dataset.id});res.ok?(toast(res.message),setTimeout(()=>location.reload(),800)):toast(res.error,'err');}
