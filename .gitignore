@@ -6,6 +6,7 @@ desktop.ini
 # Editor
 .vscode/
 .idea/
+.cursor/
 *.swp
 *.swo
 *~
@@ -31,5 +32,15 @@ node_modules/
 *.bak
 *.orig
 
-# Large source images (keep optimized versions in assets/img)
+# Large source images
 images/
+
+# Uploaded files (sunucuda yönetilir, repo'ya dahil edilmez)
+assets/img/uploads/
+assets/docs/
+
+# cPanel debug/test dosyaları
+yonetim/debug.php
+yonetim/api-test.php
+yonetim/tfs-kurulum.php
+tfs-test.php

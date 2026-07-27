@@ -329,6 +329,13 @@ try {
             $pdo->prepare("UPDATE admin_users SET password_hash=? WHERE id=?")->execute([password_hash($new,PASSWORD_BCRYPT,['cost'=>12]),$_SESSION['admin_user_id']]);
             jsonResponse(['ok'=>true,'message'=>'Şifre değiştirildi']);
 
+        case 'delete_doc':
+            $name = basename($_POST['name'] ?? '');
+            if (!$name) jsonResponse(['error' => 'Dosya adı gerekli'], 400);
+            $path = __DIR__ . '/../assets/docs/' . $name;
+            if (file_exists($path)) { unlink($path); jsonResponse(['ok' => true, 'message' => 'Döküman silindi']); }
+            jsonResponse(['error' => 'Dosya bulunamadı'], 404);
+
         default:
             jsonResponse(['error'=>'Bilinmeyen işlem: '.h($action)],400);
     }

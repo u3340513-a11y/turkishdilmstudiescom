@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1628">
+  <title>Haber | Uluslararası Film Araştırmaları Sempozyumu</title>
+  <meta name="description" content="Uluslararası Film Araştırmaları Sempozyumu haber ve duyuruları.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <style>
+    .news-detail { max-width: 780px; margin: 0 auto; }
+    .news-detail-image {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      margin: 0 auto 2rem;
+      display: block;
+    }
+    .news-detail-badge {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      margin-right: 0.75rem;
+    }
+    .news-detail-badge--duyuru { background: var(--color-accent); color: #0a1628; }
+    .news-detail-badge--haber { background: rgba(13,148,136,.2); color: var(--color-teal-light); border: 1px solid var(--color-teal); }
+    .news-detail-date { font-size: 0.88rem; color: var(--color-text-muted); }
+    .news-detail-meta { margin-bottom: 1.5rem; display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .news-detail-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.25;
+      margin: 0 0 1.5rem;
+    }
+    .news-detail-body {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+    .news-detail-body p { margin-bottom: 1rem; }
+    .news-detail-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--color-accent);
+      font-weight: 600;
+      text-decoration: none;
+      margin-top: 2rem;
+      transition: color var(--transition-base);
+    }
+    .news-detail-back:hover { color: var(--color-accent-light); }
+    .news-detail-loading {
+      text-align: center;
+      padding: 4rem 0;
+      color: var(--color-text-muted);
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body data-cms-page="haber">
+  <a href="#main" class="skip-link"><span data-lang="tr">İçeriğe atla</span><span data-lang="en">Skip to content</span></a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-title"><span data-lang="tr">Uluslararası Film Araştırmaları Sempozyumu</span><span data-lang="en">International Film Studies Symposium</span></span>
+        <span class="brand-subtitle">5th International Film Studies Symposium</span>
+      </a>
+      <button class="nav-toggle" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Ana navigasyon">
+        <ul class="nav-list">
+          <li class="nav-item"><a class="nav-link" href="/"><span data-lang="tr">Anasayfa</span><span data-lang="en">Home</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="amac-kapsam"><span data-lang="tr">Amaç / Kapsam</span><span data-lang="en">About / Scope</span></a></li>
+          <li class="nav-item nav-item--has-submenu">
+            <a class="nav-link" href="duzenleme-kurulu" aria-expanded="false" aria-haspopup="true"><span data-lang="tr">Kurullar</span><span data-lang="en">Committees</span> <span class="nav-chevron" aria-hidden="true"></span></a>
+            <ul class="submenu" role="menu">
+              <li><a class="submenu-link" href="duzenleme-kurulu"><span data-lang="tr">Düzenleme Kurulu</span><span data-lang="en">Organizing Committee</span></a></li>
+              <li><a class="submenu-link" href="bilim-kurulu"><span data-lang="tr">Bilim Kurulu</span><span data-lang="en">Scientific Committee</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item nav-item--has-submenu">
+            <a class="nav-link" href="basvuru-sartlari" aria-expanded="false" aria-haspopup="true"><span data-lang="tr">Başvuru Şartları</span><span data-lang="en">Submission</span> <span class="nav-chevron" aria-hidden="true"></span></a>
+            <ul class="submenu" role="menu">
+              <li><a class="submenu-link" href="basvuru-sartlari"><span data-lang="tr">Başvuru Şartları</span><span data-lang="en">Submission Guidelines</span></a></li>
+              <li><a class="submenu-link" href="onemli-tarihler"><span data-lang="tr">Önemli Tarihler</span><span data-lang="en">Important Dates</span></a></li>
+              <li><a class="submenu-link" href="kayit"><span data-lang="tr">Kayıt</span><span data-lang="en">Registration</span></a></li>
+              <li><a class="submenu-link" href="degerlendirme-sureci"><span data-lang="tr">Değerlendirme Süreci</span><span data-lang="en">Review Process</span></a></li>
+              <li><a class="submenu-link" href="hakem-kilavuzu"><span data-lang="tr">Hakem Kılavuzu</span><span data-lang="en">Reviewer Guide</span></a></li>
+              <li><a class="submenu-link" href="sunum-metin-yayini"><span data-lang="tr">Sunum ve Metin Yayını</span><span data-lang="en">Presentation &amp; Publication</span></a></li>
+              <li><a class="submenu-link" href="gizlilik-bildirimi"><span data-lang="tr">Gizlilik Bildirimi</span><span data-lang="en">Privacy Notice</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="program"><span data-lang="tr">Program</span><span data-lang="en">Program</span></a></li>
+          <li class="nav-item nav-item--has-submenu">
+            <a class="nav-link" href="#" aria-expanded="false" aria-haspopup="true"><span data-lang="tr">Arşiv</span><span data-lang="en">Archive</span> <span class="nav-chevron" aria-hidden="true"></span></a>
+            <ul class="submenu" role="menu">
+              <li><a class="submenu-link" href="arsiv#kitap-2025"><span data-lang="tr">Film Sempozyum Bildiri Kitabı - 2025</span><span data-lang="en">Film Symposium Proceedings - 2025</span></a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="iletisim"><span data-lang="tr">İletişim</span><span data-lang="en">Contact</span></a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
+          <button type="button" class="lang-btn" data-lang="tr" aria-pressed="true">TR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-banner" style="background: linear-gradient(135deg, rgba(10,22,40,0.92) 0%, rgba(15,31,61,0.88) 50%, rgba(10,22,40,0.92) 100%), url('https://images.unsplash.com/photo-1504711434969-e33886168d6c?q=80&w=2400&auto=format&fit=crop') center/cover no-repeat;">
+      <div class="container page-banner-inner">
+        <h1 class="page-title" id="news-page-title"><span data-lang="tr">Haber Detay</span><span data-lang="en">News Detail</span></h1>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/"><span data-lang="tr">Ana sayfa</span><span data-lang="en">Home</span></a>
+          <span class="breadcrumb-sep" aria-hidden="true">→</span>
+          <span class="breadcrumb-current"><span data-lang="tr">Haber</span><span data-lang="en">News</span></span>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="news-detail" id="newsDetail">
+          <div class="news-detail-loading">
+            <span data-lang="tr">Haber yükleniyor…</span>
+            <span data-lang="en">Loading news…</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4><span data-lang="tr">Sempozyum</span><span data-lang="en">Symposium</span></h4>
+          <p class="footer-text"><span data-lang="tr">5. Uluslararası Film Araştırmaları Sempozyumu, sinema alanında uluslararası bir akademik platformdur. T.C. Kültür ve Turizm Bakanlığı Sinema Genel Müdürlüğü ve TÜBİTAK desteğiyle düzenlenmektedir.</span><span data-lang="en">The 5th International Film Studies Symposium is an international academic platform in cinema, organized with the support of the General Directorate of Cinema and TÜBİTAK.</span></p>
+        </div>
+        <div class="footer-section">
+          <h4><span data-lang="tr">Hızlı Bağlantılar</span><span data-lang="en">Quick Links</span></h4>
+          <nav class="footer-links" aria-label="Footer navigasyon">
+            <a class="footer-link" href="amac-kapsam"><span data-lang="tr">Amaç / Kapsam</span><span data-lang="en">About / Scope</span></a>
+            <a class="footer-link" href="duzenleme-kurulu"><span data-lang="tr">Düzenleme Kurulu</span><span data-lang="en">Organizing Committee</span></a>
+            <a class="footer-link" href="bilim-kurulu"><span data-lang="tr">Bilim Kurulu</span><span data-lang="en">Scientific Committee</span></a>
+            <a class="footer-link" href="program"><span data-lang="tr">Program</span><span data-lang="en">Program</span></a>
+            <a class="footer-link" href="arsiv"><span data-lang="tr">Arşiv</span><span data-lang="en">Archive</span></a>
+          </nav>
+        </div>
+        <div class="footer-section">
+          <h4><span data-lang="tr">İletişim</span><span data-lang="en">Contact</span></h4>
+          <nav class="footer-links">
+            <a class="footer-link" href="iletisim"><span data-lang="tr">İletişim Formu</span><span data-lang="en">Contact Form</span></a>
+            <a class="footer-link" href="mailto:serhaty@sakarya.edu.tr">serhaty@sakarya.edu.tr</a>
+            <a class="footer-link" href="gizlilik-bildirimi"><span data-lang="tr">Gizlilik Bildirimi</span><span data-lang="en">Privacy Notice</span></a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p><span data-lang="tr">&copy; 2026 Uluslararası Film Araştırmaları Sempozyumu. Tüm hakları saklıdır.</span><span data-lang="en">&copy; 2026 International Film Studies Symposium. All rights reserved.</span></p>
+        <p>Film Araştırmaları Derneği · Sakarya Üniversitesi</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" class="back-to-top" aria-label="Yukarı dön">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </a>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js" defer></script>
+  <script>
+  (function() {
+    'use strict';
+    var params = new URLSearchParams(window.location.search);
+    var id = parseInt(params.get('id'), 10);
+    if (!id) {
+      document.getElementById('newsDetail').innerHTML = '<p style="text-align:center;color:var(--color-text-muted);padding:3rem 0"><span data-lang="tr">Geçersiz haber ID.</span><span data-lang="en">Invalid news ID.</span></p>';
+      return;
+    }
+
+    fetch('/cms-api.php?action=get_news&id=' + id)
+      .then(function(r) { return r.json(); })
+      .then(function(n) {
+        if (n.error) {
+          document.getElementById('newsDetail').innerHTML = '<p style="text-align:center;color:var(--color-text-muted);padding:3rem 0"><span data-lang="tr">Haber bulunamadı.</span><span data-lang="en">News not found.</span></p>';
+          return;
+        }
+
+        var lang = document.documentElement.getAttribute('data-current-lang') || 'tr';
+        var title = lang === 'en' ? (n.title_en || n.title_tr) : n.title_tr;
+        document.title = title + ' | Film Araştırmaları Sempozyumu';
+
+        var h1 = document.getElementById('news-page-title');
+        if (h1) {
+          var trSpan = h1.querySelector('[data-lang="tr"]');
+          var enSpan = h1.querySelector('[data-lang="en"]');
+          if (trSpan) trSpan.textContent = n.title_tr || '';
+          if (enSpan) enSpan.textContent = n.title_en || n.title_tr || '';
+        }
+
+        function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+        function nl2p(s) { if (!s) return ''; return s.split(/\n\n+/).map(function(p) { return '<p>' + esc(p) + '</p>'; }).join(''); }
+
+        var catTr = n.category_tr || 'Duyuru';
+        var catEn = n.category_en || n.category_tr || 'Announcement';
+        var badgeClass = catTr.toLowerCase().includes('duyuru') ? 'news-detail-badge news-detail-badge--duyuru' : 'news-detail-badge news-detail-badge--haber';
+
+        var imgHtml = n.image_path
+          ? '<img class="news-detail-image" src="' + esc(n.image_path) + '" alt="' + esc(n.title_tr) + '">'
+          : '';
+
+        var html = imgHtml +
+          '<div class="news-detail-meta">' +
+            '<span class="' + badgeClass + '"><span data-lang="tr">' + esc(catTr) + '</span><span data-lang="en">' + esc(catEn) + '</span></span>' +
+            (n.news_date ? '<time class="news-detail-date">' + esc(n.news_date) + '</time>' : '') +
+          '</div>' +
+          '<h2 class="news-detail-title"><span data-lang="tr">' + esc(n.title_tr || '') + '</span><span data-lang="en">' + esc(n.title_en || n.title_tr || '') + '</span></h2>' +
+          '<div class="news-detail-body">' +
+            '<div data-lang="tr">' + nl2p(n.body_tr) + '</div>' +
+            '<div data-lang="en">' + nl2p(n.body_en || n.body_tr) + '</div>' +
+          '</div>' +
+          '<a href="/" class="news-detail-back">← <span data-lang="tr">Ana Sayfaya Dön</span><span data-lang="en">Back to Home</span></a>';
+
+        document.getElementById('newsDetail').innerHTML = html;
+
+        if (typeof window.applyLang === 'function') window.applyLang(lang);
+        document.querySelectorAll('[data-lang]').forEach(function(el) {
+          var elLang = el.getAttribute('data-lang');
+          el.style.display = elLang === lang ? '' : 'none';
+        });
+      })
+      .catch(function() {
+        document.getElementById('newsDetail').innerHTML = '<p style="text-align:center;color:var(--color-text-muted);padding:3rem 0"><span data-lang="tr">Haber yüklenirken hata oluştu.</span><span data-lang="en">Error loading news.</span></p>';
+      });
+  })();
+  </script>
+</body>
+</html>

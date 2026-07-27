@@ -1,3 +1,4 @@
+console.log('>>> admin2.js LOADED v2 <<<');
 'use strict';
 
 const api = (action, data = {}) => {
@@ -209,7 +210,11 @@ if (TAB === 'topics') {
   });
 }
 
+console.log('[admin2.js] loaded OK, TAB =', TAB, ', PAGE =', typeof PAGE !== 'undefined' ? PAGE : 'N/A');
+
 if (TAB === 'page-content') {
+  const _saveBtns = document.querySelectorAll('.section-save-btn');
+  console.log('[admin2.js] page-content active, section-save-btn count =', _saveBtns.length);
   document.getElementById('addSectionBtn')?.addEventListener('click', async () => {
     const key = prompt('Section anahtar adı girin (örn: "intro", "rules", "fees"):');
     if (!key) return;

@@ -81,9 +81,29 @@ AddDefaultCharset UTF-8
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
-    # Trailing slash kaldırma
+    # index ve index.html -> / (root'a yönlendir)
+    RewriteRule ^index\.html$ / [R=301,L]
+    RewriteRule ^index$ / [R=301,L]
+
+    # Trailing slash kaldırma (dizin değilse)
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^(.*)/$ /$1 [R=301,L]
+
+    # .html uzantısıyla gelen istekleri uzantısız URL'ye yönlendir
+    # (PHP, admin/, assets/ gibi yolları atla)
+    RewriteCond %{REQUEST_URI} !^/yonetim/
+    RewriteCond %{REQUEST_URI} !\.php$
+    RewriteCond %{THE_REQUEST} /([^.]+)\.html[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L]
+
+    # Uzantısız URL'leri .html dosyasına yönlendir (dosya veya dizin yoksa)
+    # (PHP, admin/, assets/ gibi yolları atla)
+    RewriteCond %{REQUEST_URI} !^/yonetim/
+    RewriteCond %{REQUEST_URI} !\.php$
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^([^.]+)$ $1.html [L]
 </IfModule>
 
 # ============================================================================
@@ -106,6 +126,11 @@ Options -Indexes
     Deny from all
 </FilesMatch>
 
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
 # robots.txt ve sitemap.xml erişilebilir
 <FilesMatch "^(robots\.txt|sitemap\.xml|humans\.txt)$">
     Order Allow,Allow
@@ -118,3 +143,8 @@ Options -Indexes
 <IfModule mod_headers.c>
     Header set Connection keep-alive
 </IfModule>
+
+# ============================================================================
+# UPLOADS KORUMASI — ayrı .htaccess dosyasıyla yönetilir
+# assets/img/uploads/.htaccess içinde tanımlıdır
+# ============================================================================

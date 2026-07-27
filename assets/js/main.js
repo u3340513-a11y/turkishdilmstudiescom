@@ -15,6 +15,7 @@
   };
 
   domReady(() => {
+    document.body.classList.add('js-ready');
     initMobileNav();
     initSubmenus();
     initScrollHeader();
