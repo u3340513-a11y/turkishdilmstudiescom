@@ -147,11 +147,17 @@ function docExt(string $path): string {
       fd.append('files[]', file);
 
       fetch('upload_doc.php', { method: 'POST', body: fd })
-        .then(r => r.json())
-        .then(data => {
+        .then(r => r.text())
+        .then(text => {
+          if (!text || !text.trim()) throw new Error('Sunucu boş yanıt döndürdü');
+          let data;
+          try { data = JSON.parse(text); } catch(e) { throw new Error('Sunucu yanıtı geçersiz: ' + text.substring(0, 80)); }
+
+          if (data.error) throw new Error(data.error);
+
           const res = data.results?.[0];
           if (!res || res.error) {
-            statusEl.textContent = '✗ ' + (res?.error || 'Hata');
+            statusEl.textContent = '✗ ' + (res?.error || 'Bilinmeyen hata');
             statusEl.style.color = '#ef4444';
             return;
           }
@@ -178,16 +184,12 @@ function docExt(string $path): string {
           fd2.append('action', 'save_content');
           fd2.append('items', items);
 
-          return fetch('api2.php', { method: 'POST', body: fd2 });
-        })
-        .then(r => r && r.json())
-        .then(d => {
-          if (d && d.ok) {
-            showDocToast('Dosya yüklendi ve kaydedildi ✓', 'success');
-          }
+          return fetch('api2.php', { method: 'POST', body: fd2 })
+            .then(r => r.json())
+            .then(d => { if (d && d.ok) showDocToast('Dosya yüklendi ve kaydedildi ✓', 'success'); });
         })
         .catch(err => {
-          statusEl.textContent = '✗ Hata: ' + err.message;
+          statusEl.textContent = '✗ ' + err.message;
           statusEl.style.color = '#ef4444';
         });
     });
