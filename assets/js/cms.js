@@ -396,9 +396,10 @@
       const key = el.dataset.cmsDoc;
       const url = forms[key]?.['both'] || forms[key]?.['tr'] || forms[key]?.['en'] || null;
       if (url) {
-        el.href = '/' + url;
+        el.href = '/' + url.replace(/^\/+/, '');
         el.style.opacity = '';
         el.style.pointerEvents = '';
+        el.removeAttribute('title');
       } else {
         el.href = '#';
         el.style.opacity = '0.45';

@@ -186,7 +186,13 @@ function docExt(string $path): string {
 
           return fetch('api2.php', { method: 'POST', body: fd2 })
             .then(r => r.json())
-            .then(d => { if (d && d.ok) showDocToast('Dosya yüklendi ve kaydedildi ✓', 'success'); });
+            .then(d => {
+              if (d && d.ok) {
+                showDocToast('Dosya yüklendi ve kaydedildi ✓', 'success');
+              } else {
+                showDocToast('Dosya yüklendi ancak kaydedilemedi: ' + (d?.error || 'Bilinmeyen hata'), 'error');
+              }
+            });
         })
         .catch(err => {
           statusEl.textContent = '✗ ' + err.message;
