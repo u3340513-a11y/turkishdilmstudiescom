@@ -129,7 +129,7 @@ function docExt(string $path): string {
 
 <script>
 (function() {
-  const CSRF = window.CSRF;
+  const CSRF = <?= json_encode($token) ?>;
 
   document.querySelectorAll('[data-doc-upload]').forEach(function(input) {
     input.addEventListener('change', function() {
