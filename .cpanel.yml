@@ -2,21 +2,9 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/turk1965/turkishfilmstudies.com/
-    - rsync -a --delete
-        --exclude='.git/'
-        --exclude='.gitignore'
-        --exclude='node_modules/'
-        --exclude='images/'
-        --exclude='.DS_Store'
-        --exclude='.cursor/'
-        --exclude='*.log'
-        --exclude='*.bak'
-        --exclude='*.orig'
-        --exclude='yonetim/debug.php'
-        --exclude='yonetim/api-test.php'
-        --exclude='yonetim/tfs-kurulum.php'
-        --exclude='yonetim/config.local.php'
-        --exclude='tfs-test.php'
-        --exclude='README.md'
-        . $DEPLOYPATH
+    - /bin/cp -Rf assets/ $DEPLOYPATH/assets/
+    - /bin/cp -Rf yonetim/ $DEPLOYPATH/yonetim/
+    - /bin/cp -f *.html $DEPLOYPATH
+    - /bin/cp -f *.php $DEPLOYPATH
+    - /bin/cp -f .htaccess robots.txt sitemap.xml site.webmanifest humans.txt $DEPLOYPATH
     - /bin/chmod 750 $DEPLOYPATH/yonetim/config.local.php 2>/dev/null || true
