@@ -383,7 +383,7 @@
     const nextBtn = document.querySelector('[data-news-next]');
 
     const items = [
-      { type: 'Duyuru', date: '1 Haziran 2026', title: 'Bildiri Çağrısı Yayımlandı', desc: '5. Uluslararası Film Araştırmaları Sempozyumu bildiri çağrısı yayımlandı. Başvurular 15 Eylül 2026\'ya kadar kabul edilecektir.', link: 'basvuru-sartlari.html', image: 'assets/img/news/bildiri-cagri.svg' },
+      { type: 'Duyuru', date: '1 Haziran 2026', title: 'Bildiri Çağrısı Yayımlandı', desc: '5. Uluslararası Film Araştırmaları Sempozyumu bildiri çağrısı yayımlandı. Başvurular 29 Ekim 2026\'ya kadar kabul edilecektir.', link: 'basvuru-sartlari.html', image: 'assets/img/news/bildiri-cagri.svg' },
       { type: 'Haber',  date: '15 Mayıs 2026', title: 'Bilim Kurulu Belirlendi', desc: 'Türkiye ve dünyadan 40+ akademisyenden oluşan Bilim Kurulu tamamlandı. Detaylı listeye Bilim Kurulu sayfasından ulaşabilirsiniz.', link: 'bilim-kurulu.html', image: 'assets/img/news/bilim-kurulu.svg' },
       { type: 'Duyuru', date: '10 Mayıs 2026', title: 'Önemli Tarihler Açıklandı', desc: 'Sempozyum tarihleri, son bildiri, kabul bildirimi ve kayıt için kritik tarihler yayımlandı.', link: 'onemli-tarihler.html', image: 'assets/img/news/tarihler.svg' },
       { type: 'Haber',  date: '28 Nisan 2026', title: 'Keynote Konuşmacıları', desc: 'Dünya sinema araştırmaları alanında öncü isimler 5. edisyonumuzda ağırlanacak. İlk konuşmacılar açıklandı.', link: 'index.html#speakers-title', image: 'assets/img/news/konusmacilar.svg' },

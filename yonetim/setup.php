@@ -147,7 +147,7 @@ try {
 
     $seedDates = [
         ['1 Haziran 2026','June 1, 2026','Bildiri Çağrısı','Call for Papers','Özet ve tam metin bildiri çağrısının açılışı. Başvuru sistemi aktif hale gelir.','Opening of the call for abstract and full-text papers. Application system becomes active.',1],
-        ['15 Eylül 2026','September 15, 2026','Son Bildiri Gönderim','Paper Submission Deadline','Bildiri özetleri için son gönderim tarihi. Bu tarihten sonra başvuru kabul edilmez.','Deadline for abstract submissions. No applications accepted after this date.',2],
+        ['29 Ekim 2026','October 29, 2026','Son Bildiri Gönderim','Paper Submission Deadline','Bildiri özetleri için son gönderim tarihi. Bu tarihten sonra başvuru kabul edilmez.','Deadline for abstract submissions. No applications accepted after this date.',2],
         ['1 Ekim 2026','October 1, 2026','Kabul Bildirimi','Acceptance Notification','Hakem değerlendirmesi sonuçlarının duyurulması ve kabul mektuplarının gönderimi.','Announcement of peer review results and dispatch of acceptance letters.',3],
         ['15 Ekim 2026','October 15, 2026','Tam Metin Son Gönderim','Full-Text Submission Deadline','Kabul edilen bildirilerin tam metinlerinin sisteme yüklenmesi için son tarih.','Deadline for uploading the full texts of accepted papers.',4],
         ['20 Ekim 2026','October 20, 2026','Son Kayıt Tarihi','Registration Deadline','Sertifikalı katılım için kayıt ücretlerinin yatırılması ve kayıt formunun doldurulması için son gün.','Last day for paying registration fees and completing the registration form for certified participation.',5],
