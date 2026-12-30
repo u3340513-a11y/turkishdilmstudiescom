@@ -383,6 +383,7 @@
     const nextBtn = document.querySelector('[data-news-next]');
 
     const items = [
+      { type: 'Duyuru', date: '30 Aralık 2026', title: '2026 Bildiri Kitabı Yayımlandı', desc: '5. Uluslararası Film Araştırmaları Sempozyumu Özet ve Tam Metin Bildiri Kitabı yayımlandı. Kitaba arşiv sayfasından ulaşabilirsiniz.', link: 'arsiv.html#kitap-2026', image: 'assets/img/news/bildiri-kitabi.svg' },
       { type: 'Duyuru', date: '1 Haziran 2026', title: 'Bildiri Çağrısı Yayımlandı', desc: '5. Uluslararası Film Araştırmaları Sempozyumu bildiri çağrısı yayımlandı. Başvurular 29 Ekim 2026\'ya kadar kabul edilecektir.', link: 'basvuru-sartlari.html', image: 'assets/img/news/bildiri-cagri.svg' },
       { type: 'Haber',  date: '15 Mayıs 2026', title: 'Bilim Kurulu Belirlendi', desc: 'Türkiye ve dünyadan 40+ akademisyenden oluşan Bilim Kurulu tamamlandı. Detaylı listeye Bilim Kurulu sayfasından ulaşabilirsiniz.', link: 'bilim-kurulu.html', image: 'assets/img/news/bilim-kurulu.svg' },
       { type: 'Duyuru', date: '10 Mayıs 2026', title: 'Önemli Tarihler Açıklandı', desc: 'Sempozyum tarihleri, son bildiri, kabul bildirimi ve kayıt için kritik tarihler yayımlandı.', link: 'onemli-tarihler.html', image: 'assets/img/news/tarihler.svg' },
