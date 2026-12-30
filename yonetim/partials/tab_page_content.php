@@ -149,6 +149,19 @@ $sections = $existingSections;
     • <b>Kaydet</b> butonuna basınca değişiklikler yayına alınır.
   </div>
 
+  <?php if ($page === 'kayit'): ?>
+  <form class="content-form field-group" data-save="content" style="margin-bottom:1.25rem">
+    <h3 class="field-group-title">Kayıt Ücretleri (TL)</h3>
+    <div class="field-row">
+      <?php foreach (['academic'=>['Akademisyen','500'],'graduate'=>['Lisansüstü Öğrenci','250'],'audience_free'=>['Ücretsiz Dinleyici','0'],'audience_certified'=>['Sertifikalı Dinleyici','200']] as $k => [$lbl, $default]):
+        $fee = getContent($pdo, 'kayit', 'fees', $k, 'both'); ?>
+      <div class="field"><label><?= $lbl ?></label><input type="text" data-page="kayit" data-section="fees" data-key="<?= $k ?>" data-lang="both" value="<?= h($fee !== '' ? $fee : $default) ?>"></div>
+      <?php endforeach; ?>
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm" style="margin-top:.75rem">Ücretleri Kaydet</button>
+  </form>
+  <?php endif; ?>
+
   <?php if (empty($sections)): ?>
   <div class="empty-state">
     <p>Bu sayfa için henüz section kaydı yok.</p>
@@ -237,6 +250,7 @@ $sections = $existingSections;
         </div>
       </div>
     </div>
+    <?php if ($page !== 'index'): ?>
     <div class="field" style="margin-top:.75rem">
       <label>Section Görseli</label>
       <?php if ($sec['image_path']): ?>
@@ -246,8 +260,9 @@ $sections = $existingSections;
         <span>📤 Sürükle-bırak veya tıkla</span>
         <input type="file" accept="image/*" style="display:none">
       </div>
-      <input type="hidden" name="image_path" value="<?= h($sec['image_path']) ?>">
     </div>
+    <?php endif; ?>
+    <input type="hidden" name="image_path" value="<?= h($sec['image_path']) ?>">
   </div>
   <?php endforeach; ?>
   <?php endif; ?>

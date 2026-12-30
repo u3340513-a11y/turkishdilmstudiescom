@@ -3,10 +3,13 @@
   <div class="topics-manager" id="topicsManager">
     <?php
     $tRows = $pdo->query("SELECT * FROM site_content WHERE page='index' AND section='topics' AND lang='tr' ORDER BY field_key")->fetchAll();
+    if (!$tRows) {
+      // Kayıt yokken sitedeki mevcut liste gelsin; ilk kaydetmede kaybolmasın
+      preg_match_all('~topic-chip[^>]*><span data-lang="tr">(.*?)</span><span data-lang="en">(.*?)</span>~', (string)@file_get_contents(dirname(__DIR__, 2) . '/index.html'), $m, PREG_SET_ORDER);
+      foreach ($m as $i => $t) $tRows[] = ['field_key' => 'topic_' . ($i + 1), 'value' => html_entity_decode($t[1]), 'en' => html_entity_decode($t[2])];
+    }
     foreach ($tRows as $row):
-      $enStmt = $pdo->prepare("SELECT value FROM site_content WHERE page='index' AND section='topics' AND field_key=? AND lang='en' LIMIT 1");
-      $enStmt->execute([$row['field_key']]);
-      $enVal = $enStmt->fetchColumn() ?: '';
+      $enVal = $row['en'] ?? getContent($pdo, 'index', 'topics', $row['field_key'], 'en');
     ?>
     <div class="topic-row" data-key="<?= h($row['field_key']) ?>">
       <input type="text" class="topic-tr" placeholder="TR" value="<?= h($row['value']) ?>">

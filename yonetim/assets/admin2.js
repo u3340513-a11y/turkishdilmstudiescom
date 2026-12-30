@@ -148,7 +148,7 @@ async function uploadAndPick(files) {
   }
 }
 
-if (TAB === 'hero' || TAB === 'stats' || TAB === 'about') {
+if (TAB === 'hero' || TAB === 'stats' || TAB === 'about' || TAB === 'page-content') {
   document.querySelectorAll('[data-save="content"]').forEach(form => {
     form.addEventListener('submit', async e => {
       e.preventDefault();
@@ -159,7 +159,7 @@ if (TAB === 'hero' || TAB === 'stats' || TAB === 'about') {
     });
   });
 
-  document.querySelectorAll('.mini-drop').forEach(drop => {
+  if (TAB === 'hero') document.querySelectorAll('.mini-drop').forEach(drop => {
     const input = drop.querySelector('input[type=file]');
     const hiddenInput = drop.nextElementSibling;
     drop.addEventListener('click', () => input?.click());
@@ -298,7 +298,7 @@ function speakerFormHtml(d = {}) {
     ${fg('Kurum', fieldRow([{l:'Kurum TR',h:inp('affiliation_tr',d.affiliation_tr)},{l:'Kurum EN',h:inp('affiliation_en',d.affiliation_en)}]))}
     ${fg('Sunum & Ayarlar',`<div class="field"><label>Sunum Başlığı</label>${ta('talk_title',d.talk_title,2)}</div>
       ${fieldRow([{l:'Rozet',h:sel('badge_type',[{v:'keynote',l:'Keynote'},{v:'invited',l:'Davetli'},{v:'panelist',l:'Panelist'}],d.badge_type)},{l:'Sıra',h:inp('sort_order',d.sort_order??0,'number')}])}
-      ${chk('is_active',d.is_active!==0)}`)}
+      ${chk('is_active',d.is_active!=0)}`)}
     ${imagePicker(d.photo_path||'')}`;
 }
 
@@ -325,7 +325,7 @@ function committeeFormHtml(d = {}) {
     ${fg('Kurul & Rol', `${fieldRow([{l:'Kurul',h:sel('committee_type',[{v:'duzenleme',l:'Düzenleme Kurulu'},{v:'bilim',l:'Bilim Kurulu'}],d.committee_type)},{l:'Sıra',h:inp('sort_order',d.sort_order??0,'number')}])}
       <div class="field" style="margin-top:.5rem"><label>Rol/Kurum</label>${inp('role',d.role)}</div>
       <div class="field"><label>Ülke</label>${inp('country',d.country)}</div>
-      ${chk('is_chair',d.is_chair==1,'Kurul Başkanı')}&nbsp;&nbsp;${chk('is_active',d.is_active!==0,'Aktif')}`)}
+      ${chk('is_chair',d.is_chair==1,'Kurul Başkanı')}&nbsp;&nbsp;${chk('is_active',d.is_active!=0,'Aktif')}`)}
     ${fg('Bağlantılar', fieldRow([{l:'Email',h:inp('email',d.email,'email')},{l:'ORCID URL',h:inp('orcid_url',d.orcid_url,'url')},{l:'ROR URL',h:inp('ror_url',d.ror_url,'url')},{l:'YÖK Akademik URL',h:inp('yok_url',d.yok_url,'url')}]))}
     ${imagePicker(d.photo_path||'')}`;
 }
@@ -361,7 +361,7 @@ if (TAB === 'committee') {
 function newsFormHtml(d={}) {
   return `${fg('Başlık',fieldRow([{l:'Başlık TR *',h:inp('title_tr',d.title_tr)},{l:'Başlık EN',h:inp('title_en',d.title_en)}]))}
     ${fg('İçerik',fieldRow([{l:'İçerik TR',h:ta('body_tr',d.body_tr,4)},{l:'İçerik EN',h:ta('body_en',d.body_en,4)}]))}
-    ${fg('Ayarlar',`${fieldRow([{l:'Kategori TR',h:inp('category_tr',d.category_tr||'Duyuru')},{l:'Kategori EN',h:inp('category_en',d.category_en||'Announcement')},{l:'Tarih',h:inp('news_date',d.news_date||'','date')},{l:'Sıra',h:inp('sort_order',d.sort_order??0,'number')}])}${chk('is_active',d.is_active!==0)}`)}
+    ${fg('Ayarlar',`${fieldRow([{l:'Kategori TR',h:inp('category_tr',d.category_tr||'Duyuru')},{l:'Kategori EN',h:inp('category_en',d.category_en||'Announcement')},{l:'Tarih',h:inp('news_date',d.news_date||'','date')},{l:'Sıra',h:inp('sort_order',d.sort_order??0,'number')}])}${chk('is_active',d.is_active!=0)}`)}
     ${imagePicker(d.image_path||'')}`;
 }
 
@@ -387,7 +387,7 @@ function dateFormHtml(d={}) {
   return `${fg('Tarih',fieldRow([{l:'Tarih TR',h:inp('date_tr',d.date_tr,'text','1 Ocak 2026')},{l:'Tarih EN',h:inp('date_en',d.date_en,'text','January 1, 2026')}]))}
     ${fg('Başlık',fieldRow([{l:'Başlık TR *',h:inp('title_tr',d.title_tr)},{l:'Başlık EN',h:inp('title_en',d.title_en)}]))}
     ${fg('Açıklama',fieldRow([{l:'TR',h:ta('desc_tr',d.desc_tr,3)},{l:'EN',h:ta('desc_en',d.desc_en,3)}]))}
-    ${fg('Ayarlar',`${fieldRow([{l:'Sıra',h:inp('sort_order',d.sort_order??0,'number')}])}${chk('is_active',d.is_active!==0)}`)}`;
+    ${fg('Ayarlar',`${fieldRow([{l:'Sıra',h:inp('sort_order',d.sort_order??0,'number')}])}${chk('is_active',d.is_active!=0)}`)}`;
 }
 
 if (TAB === 'dates') {
@@ -462,7 +462,7 @@ if (TAB === 'dates') {
 
 function partnerFormHtml(d={}) {
   return `${fg('Destekçi',fieldRow([{l:'Ad *',h:inp('name',d.name)},{l:'Website',h:inp('website_url',d.website_url,'url','https://')},{l:'Sıra',h:inp('sort_order',d.sort_order??0,'number')}]))}
-    ${fg('Ayarlar',chk('is_active',d.is_active!==0))}${imagePicker(d.logo_path||'')}`;
+    ${fg('Ayarlar',chk('is_active',d.is_active!=0))}${imagePicker(d.logo_path||'')}`;
 }
 
 if (TAB === 'partners') {
@@ -493,7 +493,7 @@ if (TAB === 'program') {
       {l:'Etiket TR', h: inp('label_tr', d.label_tr, 'text', '1. Gün')},
       {l:'Etiket EN', h: inp('label_en', d.label_en, 'text', 'Day 1')},
     ]))
-    + fg('Ayarlar', chk('is_active', d.is_active!==0));
+    + fg('Ayarlar', chk('is_active', d.is_active!=0));
   };
 
   const typeOpts = [
@@ -534,7 +534,7 @@ if (TAB === 'program') {
       {l:'Açıklama TR', h: ta('description_tr', d.description_tr, 3)},
       {l:'Açıklama EN', h: ta('description_en', d.description_en, 3)},
     ]))
-    + fg('Ayarlar', chk('is_active', d.is_active!==0));
+    + fg('Ayarlar', chk('is_active', d.is_active!=0));
   };
 
   async function openDayModal(id=0){
@@ -676,7 +676,7 @@ function archiveFormHtml(d={}) {
     ${fieldRow([{l:'Başlık TR *',h:inp('title_tr',d.title_tr)},{l:'Başlık EN',h:inp('title_en',d.title_en)}])}
     ${fieldRow([{l:'Açıklama TR',h:ta('description_tr',d.description_tr,3)},{l:'Açıklama EN',h:ta('description_en',d.description_en,3)}])}
     <div class="field"><label>İndirme URL (PDF)</label>${inp('download_url',d.download_url,'url','https://')}</div>
-    ${fieldRow([{l:'Sıra',h:inp('sort_order',d.sort_order??0,'number')}])}${chk('is_active',d.is_active!==0)}`)}
+    ${fieldRow([{l:'Sıra',h:inp('sort_order',d.sort_order??0,'number')}])}${chk('is_active',d.is_active!=0)}`)}
     ${imagePicker(d.cover_image||'')}`;
 }
 

@@ -9,3 +9,9 @@ Options -Indexes
     Order Allow,Deny
     Deny from all
 </FilesMatch>
+
+# Repodan silindi; sunucuda eski kopyası kalmışsa çalışmasın
+<FilesMatch "^(do-import|test-admin|setup)\.php$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>

@@ -57,6 +57,30 @@
       document.querySelectorAll('.hero-subtitle [data-lang="' + lang + '"]').forEach(el => el.textContent = hero_subtitle);
     }
 
+    if (hero_date) {
+      document.querySelectorAll('.hero-meta-item:nth-child(1) [data-lang="' + lang + '"]').forEach(el => el.textContent = hero_date);
+    }
+    if (hero_venue) {
+      document.querySelectorAll('.hero-meta-item:nth-child(2) [data-lang="' + lang + '"]').forEach(el => el.textContent = hero_venue);
+    }
+    applyHeroBanner(get(data,'hero','banner_image','both'));
+
+    const about_title = get(data,'about','title',lang);
+    if (about_title) {
+      document.querySelectorAll('#about-title [data-lang="' + lang + '"]').forEach(el => el.textContent = about_title);
+    }
+    document.querySelectorAll('[aria-labelledby="about-title"] .prose > p[data-lang="' + lang + '"]').forEach((el, i) => {
+      const para = get(data,'about','para' + (i + 1),lang);
+      if (para) el.textContent = para;
+    });
+
+    document.querySelectorAll('[data-cms-fee]').forEach(el => {
+      const fee = get(data,'fees',el.dataset.cmsFee,'both');
+      if (fee) el.textContent = fee;
+    });
+
+    if (data.content?.topics) applyTopics(data.content.topics);
+
     const statKeys = ['stat1','stat2','stat3','stat4'];
     statKeys.forEach((sk, i) => {
       const num  = get(data,'stats',sk+'_number','both');
@@ -68,19 +92,19 @@
       }
     });
 
-    if (data.speakers && data.speakers.length) {
+    if (data.speakers) {
       applySpeakers(data.speakers);
     }
 
-    if (data.news && data.news.length) {
+    if (data.news) {
       applyNews(data.news);
     }
 
-    if (data.important_dates && data.important_dates.length) {
+    if (data.important_dates) {
       applyDates(data.important_dates);
     }
 
-    if (data.partners && data.partners.length) {
+    if (data.partners) {
       applyPartners(data.partners);
     }
 
@@ -96,6 +120,10 @@
       applyPageSections(data.page_sections);
     }
 
+    if (data.footer_about) {
+      document.querySelectorAll('.footer-text').forEach(el => fillLangs(el, data.footer_about.content_tr, data.footer_about.content_en));
+    }
+
     if (data.program_days && data.program_days.length) {
       applyProgram(data.program_days, data.program_sessions || []);
     }
@@ -105,9 +133,43 @@
     reObserveFadeIns();
   }
 
+  function applyHeroBanner(path) {
+    const hero = document.querySelector('.hero');
+    if (!hero || !path) return;
+    // Görsel sunucudan silinmişse varsayılan arka plan kalsın
+    const img = new Image();
+    img.onload = () => {
+      hero.style.backgroundImage = `linear-gradient(rgba(10,22,40,.78), rgba(10,22,40,.78)), url("${img.src}")`;
+    };
+    img.src = path;
+  }
+
+  function applyTopics(topics) {
+    const grid = document.querySelector('.topics-grid');
+    if (!grid) return;
+    grid.innerHTML = Object.keys(topics).sort().map(key => {
+      const tr = topics[key].tr || topics[key].en || '';
+      return `<div class="topic-chip fade-in"><span data-lang="tr">${escHtml(tr)}</span><span data-lang="en">${escHtml(topics[key].en || tr)}</span></div>`;
+    }).join('');
+  }
+
+  // Panelde kayıt kalmadıysa HTML'deki örnek içerik görünmesin
+  function toggleSection(grid, items) {
+    const section = grid.closest('section');
+    if (section && !section.querySelector('[data-cms-prose]')) section.hidden = !items.length;
+  }
+
+  function fillLangs(el, tr, en) {
+    const trEl = el.querySelector('[data-lang="tr"]');
+    const enEl = el.querySelector('[data-lang="en"]');
+    if (trEl) trEl.innerHTML = tr || '';
+    if (enEl) enEl.innerHTML = en || tr || '';
+  }
+
   function applySpeakers(speakers) {
     const grid = document.querySelector('.speakers-grid');
     if (!grid) return;
+    toggleSection(grid, speakers);
     grid.innerHTML = speakers.map((sp, i) => {
       const delay = i > 0 ? ` fade-in-delay-${Math.min(i,3)}` : '';
       const photoHtml = sp.photo_path
@@ -131,6 +193,7 @@
   function applyNews(news) {
     const slider = document.querySelector('[data-news-slider]');
     if (!slider) return;
+    toggleSection(slider, news);
     slider.innerHTML = news.map((n, i) => {
       const delay = i > 0 ? ` fade-in-delay-${Math.min(i,3)}` : '';
       const imgAlt = n.title_tr || n.title_en || '';
@@ -157,6 +220,7 @@
   function applyDates(dates) {
     const timeline = document.querySelector('.timeline');
     if (!timeline) return;
+    toggleSection(timeline, dates);
     timeline.innerHTML = dates.map((d, i) => {
       const delay = i > 0 ? ` fade-in-delay-${Math.min(i,3)}` : '';
       return `<div class="timeline-item fade-in${delay}">
@@ -171,33 +235,32 @@
   function applyPartners(partners) {
     const grid = document.querySelector('.partners-grid');
     if (!grid) return;
+    toggleSection(grid, partners);
     grid.innerHTML = partners.map(p => {
       if (p.logo_path) {
-        const wrap = p.website_url
-          ? `<a href="${escHtml(p.website_url)}" target="_blank" rel="noopener" class="partner-logo">` : `<div class="partner-logo">`;
-        const close = p.website_url ? '</a>' : '</div>';
-        return `${wrap}<img src="${escHtml(p.logo_path)}" alt="${escHtml(p.name)}" loading="lazy" width="200" height="80">${close}`;
+        const url = /^https?:\/\//i.test(p.website_url || '') ? p.website_url : '';
+        const wrap = url
+          ? `<a href="${escHtml(url)}" target="_blank" rel="noopener" class="partner-logo">` : `<div class="partner-logo">`;
+        const close = url ? '</a>' : '</div>';
+        return `${wrap}<img src="${escHtml(p.logo_path)}" alt="${escHtml(p.name)}" loading="lazy" width="200" height="80" onerror="this.parentElement.classList.add('partner-logo--text');this.replaceWith(this.alt)">${close}`;
       }
       return `<div class="partner-logo partner-logo--text">${escHtml(p.name)}</div>`;
     }).join('');
   }
 
   function applyPageSections(sections) {
-    var lang = currentLang();
     var proseEl = document.querySelector('[data-cms-prose]');
 
-    if (proseEl && sections.length) {
-      var html = '';
-      sections.forEach(function(sec) {
-        if (sec.title_tr || sec.title_en) {
-          html += '<h2><span data-lang="tr">' + (sec.title_tr || '') + '</span><span data-lang="en">' + (sec.title_en || '') + '</span></h2>';
-        }
-        if (sec.content_tr || sec.content_en) {
-          html += '<div data-lang="tr">' + (sec.content_tr || '') + '</div>';
-          html += '<div data-lang="en">' + (sec.content_en || '') + '</div>';
-        }
-      });
-      proseEl.innerHTML = html;
+    if (proseEl) {
+      // Panelin yeni bölüme verdiği geçici başlık siteye çıkmasın
+      var title = function(t) { return t === 'Yeni Section' || t === 'New Section' ? '' : (t || ''); };
+      proseEl.innerHTML = sections.map(function(sec) {
+        var titleTr = title(sec.title_tr), titleEn = title(sec.title_en) || titleTr;
+        var contentTr = sec.content_tr || '', contentEn = sec.content_en || contentTr;
+        return (titleTr || titleEn ? '<h2><span data-lang="tr">' + titleTr + '</span><span data-lang="en">' + titleEn + '</span></h2>' : '')
+          + (sec.image_path ? '<img class="cms-section-image" src="' + escHtml(sec.image_path) + '" alt="' + escHtml(titleTr) + '" loading="lazy" onerror="this.remove()">' : '')
+          + (contentTr || contentEn ? '<div data-lang="tr">' + contentTr + '</div><div data-lang="en">' + contentEn + '</div>' : '');
+      }).join('');
       return;
     }
 
@@ -212,12 +275,7 @@
           if (enSpan) enSpan.textContent = sec.title_en || '';
         }
         var contentEl = el.querySelector('[data-cms-content]');
-        if (contentEl) {
-          var trC = contentEl.querySelector('[data-lang="tr"]');
-          var enC = contentEl.querySelector('[data-lang="en"]');
-          if (trC) trC.innerHTML = sec.content_tr || '';
-          if (enC) enC.innerHTML = sec.content_en || '';
-        }
+        if (contentEl) fillLangs(contentEl, sec.content_tr, sec.content_en);
       }
     });
   }
@@ -286,11 +344,7 @@
       const lblEn = day.label_en || 'Day 1';
       const dayLabel = lang === 'en' ? lblEn : lblTr;
       const dateLabel = formatDay(day.day_date);
-      const daySessions = (byDay[day.id] || []).slice().sort((a,b) => {
-        const ta = (a.start_time || ''), tb = (b.start_time || '');
-        if (ta !== tb) return ta < tb ? -1 : 1;
-        return a.sort_order - b.sort_order;
-      });
+      const daySessions = byDay[day.id] || []; // API panel sırasıyla gönderir
 
       const sessionHtml = daySessions.map(s => {
         const tRange = timeRange(s);
@@ -380,6 +434,7 @@
       const dlBtn = b.download_url
         ? `<div class="text-center mt-3"><a href="${escHtml(b.download_url)}" class="btn btn--emerald" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="margin-right:.4rem;vertical-align:-3px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-lang="tr">PDF İndir</span><span data-lang="en">Download PDF</span></a></div>` : '';
       return `<article class="archive-card fade-in${delay}">
+        ${b.cover_image ? `<img class="archive-cover" src="${escHtml(b.cover_image)}" alt="" loading="lazy" onerror="this.remove()">` : ''}
         <div class="archive-year">${escHtml(String(b.year || ''))}</div>
         <h3 class="archive-title"><span data-lang="tr">${escHtml(b.title_tr || '')}</span><span data-lang="en">${escHtml(b.title_en || b.title_tr || '')}</span></h3>
         ${(b.description_tr || b.description_en) ? `<p class="archive-desc"><span data-lang="tr">${escHtml(b.description_tr || '')}</span><span data-lang="en">${escHtml(b.description_en || b.description_tr || '')}</span></p>` : ''}
@@ -392,6 +447,13 @@
   function applyDocLinks(data) {
     const forms = data?.content?.forms;
     if (!forms) return;
+    // shortcut: metindeki sabit form linki dosya adının başından tanınır; yeni form türü eklenirse buraya da ekle
+    const formFiles = { 'ortak-yazar': 'form_ortak_yazar_', 'etik-kurul': 'form_etik_kurul_', 'yapay-zeka': 'form_yapay_zeka_' };
+    document.querySelectorAll('[data-cms-prose] a[href*="assets/docs/"]').forEach(function(a) {
+      const file = Object.keys(formFiles).find(f => a.getAttribute('href').includes('assets/docs/' + f));
+      const key = file && formFiles[file] + (a.closest('[data-lang]')?.dataset.lang || 'tr');
+      if (key && forms[key]) a.dataset.cmsDoc = key;
+    });
     document.querySelectorAll('[data-cms-doc]').forEach(function(el) {
       const key = el.dataset.cmsDoc;
       const url = forms[key]?.['both'] || forms[key]?.['tr'] || forms[key]?.['en'] || null;

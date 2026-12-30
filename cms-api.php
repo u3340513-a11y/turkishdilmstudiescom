@@ -77,6 +77,8 @@ try {
     $sectionsStmt->execute([$page]);
     $data['page_sections'] = $sectionsStmt->fetchAll();
 
+    $data['footer_about'] = $pdo->query("SELECT content_tr, content_en FROM page_sections WHERE page='index' AND section_key='footer_about' LIMIT 1")->fetch() ?: null;
+
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
 } catch (PDOException $e) {

@@ -12,7 +12,7 @@ $token = csrfToken();
 function getContent(PDO $pdo, string $page, string $section, string $key, string $lang): string {
     $stmt = $pdo->prepare("SELECT value FROM site_content WHERE page=? AND section=? AND field_key=? AND lang=? LIMIT 1");
     $stmt->execute([$page, $section, $key, $lang]);
-    return $stmt->fetchColumn() ?: '';
+    return (string)$stmt->fetchColumn();
 }
 
 function getSection(PDO $pdo, string $page, string $key): array {

@@ -12,6 +12,23 @@ verifyCsrf();
 
 $action = $_POST['action'] ?? $_GET['action'] ?? '';
 
+function rejectIfInUse(PDO $pdo, string $path): void {
+    $refs = [
+        'Konuşmacılar'      => 'SELECT 1 FROM speakers WHERE INSTR(photo_path, ?)',
+        'Kurul Üyeleri'     => 'SELECT 1 FROM committee_members WHERE INSTR(photo_path, ?)',
+        'Haberler'          => 'SELECT 1 FROM news_items WHERE INSTR(image_path, ?)',
+        'Destekçiler'       => 'SELECT 1 FROM partners WHERE INSTR(logo_path, ?)',
+        'Arşiv'             => "SELECT 1 FROM archive_books WHERE INSTR(CONCAT_WS(' ', cover_image, download_url), ?)",
+        'Sayfa İçerikleri'  => "SELECT 1 FROM page_sections WHERE INSTR(CONCAT_WS(' ', image_path, content_tr, content_en), ?)",
+        'Hero / Dökümanlar' => 'SELECT 1 FROM site_content WHERE INSTR(value, ?)',
+    ];
+    foreach ($refs as $where => $sql) {
+        $stmt = $pdo->prepare($sql . ' LIMIT 1');
+        $stmt->execute([$path]);
+        if ($stmt->fetchColumn()) jsonResponse(['error' => "Bu dosya kullanımda ($where). Önce oradan kaldırın."], 409);
+    }
+}
+
 try {
     $pdo = db();
 
@@ -316,6 +333,7 @@ try {
 
         case 'delete_image':
             $name=basename($_POST['name']??''); if(!$name) jsonResponse(['error'=>'Dosya adı gerekli'],400);
+            rejectIfInUse($pdo,'assets/img/uploads/'.$name);
             $path=__DIR__.'/../assets/img/uploads/'.$name;
             if(file_exists($path)){unlink($path);jsonResponse(['ok'=>true,'message'=>'Görsel silindi']);}
             jsonResponse(['error'=>'Dosya bulunamadı'],404);
@@ -332,6 +350,7 @@ try {
         case 'delete_doc':
             $name = basename($_POST['name'] ?? '');
             if (!$name) jsonResponse(['error' => 'Dosya adı gerekli'], 400);
+            rejectIfInUse($pdo, 'assets/docs/' . $name);
             $path = __DIR__ . '/../assets/docs/' . $name;
             if (file_exists($path)) { unlink($path); jsonResponse(['ok' => true, 'message' => 'Döküman silindi']); }
             jsonResponse(['error' => 'Dosya bulunamadı'], 404);

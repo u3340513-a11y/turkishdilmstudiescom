@@ -1,5 +1,6 @@
 <div class="panel">
   <h2 class="panel-title">Sempozyum Hakkında</h2>
+  <p style="color:var(--text2);margin-bottom:1rem;font-size:.85rem">Boş bırakılan alanda sitedeki mevcut metin görünmeye devam eder.</p>
   <form class="content-form" data-save="content" data-csrf="<?= h($token) ?>">
     <div class="field-group">
       <h3 class="field-group-title">Bölüm Başlığı</h3>

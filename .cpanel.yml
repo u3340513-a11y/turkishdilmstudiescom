@@ -3,7 +3,7 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/turk1965/turkishfilmstudies.com/
     - /bin/cp -Rf assets/. $DEPLOYPATH/assets/
-    - /bin/cp -Rf yonetim/ $DEPLOYPATH/yonetim/
+    - /bin/cp -Rf yonetim/. $DEPLOYPATH/yonetim/
     - /bin/cp -f *.html $DEPLOYPATH
     - /bin/cp -f *.php $DEPLOYPATH
     - /bin/cp -f .htaccess robots.txt sitemap.xml site.webmanifest humans.txt $DEPLOYPATH
